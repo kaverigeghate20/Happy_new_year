@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    background: #160b2e;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* FRIENDS PHOTO */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("./friend-bg.jpg.jpeg");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #160b2e;
+    filter: brightness(0.72);
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(70, 10, 75, 0.22),
+        rgba(15, 5, 40, 0.30)
+    );
+    z-index: -1;
+}
+
+/* A4 MAIN PAGE */
+.container {
+    width: min(210mm, calc(100vw - 20px));
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 27mm 15mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+
+    background: rgba(25, 8, 45, 0.35);
+    border: 2px solid #ffacd2;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 20px #ff69b4,
+        0 0 45px rgba(255, 20, 147, 0.4);
+
+    animation: borderGlow 3s infinite alternate;
+}
+
+@keyframes borderGlow {
+    from {
+        border-color: #ffacd2;
+        box-shadow: 0 0 15px #ff69b4;
+    }
+    to {
+        border-color: #ffd778;
+        box-shadow: 0 0 35px #ff1493;
+    }
+}
+
+/* HEADING */
+.small-title {
+    font-size: 22px;
+    color: #ffe5f3;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #ff69b4;
+}
+
+h1 {
+    font-size: clamp(65px, 12vw, 110px);
+    font-weight: 900;
+    color: #ffe08a;
+    letter-spacing: 5px;
+    text-shadow:
+        0 0 8px #fff,
+        0 0 18px #ff69b4,
+        0 0 35px #ff1493;
+    margin-bottom: 15px;
+    animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.035); }
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-bottom: 25px;
+    color: #fff0fa;
+    text-shadow: 0 2px 8px black;
+}
+
+/* NAME INPUT */
+.name-input {
+    padding: 15px;
+    width: 260px;
+    max-width: 90%;
+    border: 2px solid #ff9dcc;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 15px;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: #a72c69;
+    box-shadow: 0 0 15px #ff69b4;
+}
+
+.name-input:focus {
+    box-shadow: 0 0 25px #ff1493;
+}
+
+/* COUNTDOWN */
+.countdown {
+    font-size: 18px;
+    color: #ffe6a7;
+    margin: 20px;
+    padding: 13px 18px;
+    border-radius: 25px;
+    background: rgba(35, 5, 45, 0.65);
+    border: 1px solid #ffb5d9;
+    text-shadow: 0 0 8px #ff69b4;
+}
+
+/* BUTTON */
+button {
+    padding: 15px 30px;
+    border: 2px solid #fff0fa;
+    border-radius: 35px;
+    background: linear-gradient(
+        45deg,
+        #e82e87,
+        #ff77b7,
+        #ffbd73
+    );
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow:
+        0 0 15px #ff69b4,
+        0 5px 15px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #ff1493;
+}
+
+/* SURPRISE MESSAGE */
+#surprise {
+    display: none;
+    width: 90%;
+    max-width: 550px;
+    background: linear-gradient(
+        135deg,
+        rgba(70, 10, 70, 0.95),
+        rgba(35, 5, 55, 0.95)
+    );
+    border: 2px solid #ffd778;
+    border-radius: 25px;
+    padding: 28px;
+    margin-top: 20px;
+    animation: appear 1s ease;
+    box-shadow:
+        0 0 20px #ff69b4,
+        inset 0 0 20px rgba(255, 105, 180, 0.15);
+}
+
+#surprise h2 {
+    color: #ffdf75;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #ff69b4;
+}
+
+#surprise p {
+    line-height: 1.8;
+    font-size: 17px;
+    color: #fff0f8;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #ffe1ef;
+    font-size: 16px;
+    text-shadow: 0 0 10px #ff1493;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 5;
+    animation: floatHeart 7s linear forwards;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FIREWORKS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* MOBILE */
+@media screen and (max-width: 600px) {
+    .container {
+        width: calc(100% - 20px);
+        min-height: 100vh;
+        padding: 35px 12px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 60px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .countdown {
+        font-size: 14px;
+    }
+}
+
+/* A4 PRINT */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .container {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 25mm 15mm;
+        border-radius: 0;
+        animation: none;
+        box-shadow: none;
+    }
+
+    canvas, .heart {
+        display: none;
+    }
+
+    button {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <p class="small-title">
+        ✨ A New Beginning ✨
+    </p>
+
+    <h1>2027</h1>
+
+    <p class="subtitle">
+        🎉 Happy New Year, My Friends! 🎉
+    </p>
+
+    <input
+        type="text"
+        id="friendName"
+        class="name-input"
+        placeholder="Enter your name ❤️"
+    >
+
+    <div class="countdown" id="countdown">
+        Wishing you happiness!
+    </div>
+
+    <button onclick="showSurprise()">
+        🎁 Open Your Surprise 💗
+    </button>
+
+    <div id="surprise">
+
+        <h2>❤️ A Special Message ❤️</h2>
+
+        <p id="message"></p>
+
+        <p style="margin-top:15px;">
+            Thank you for making my life beautiful.
+            Let's create more memories together! 🥰
+        </p>
+
+        <h2 style="margin-top:15px;">
+            Love You All! 💗
+        </h2>
+
+    </div>
+
+    <p class="footer">
+        Best Friends Forever ♾️
+        <br><br>
+        Made with ❤️ for my special friends
+    </p>
+
+</div>
+
+<script>
+
+// SURPRISE MESSAGE
+function showSurprise() {
+
+    let name = document.getElementById("friendName").value.trim();
+
+    if (name === "") {
+        name = "My Best Friends";
+    }
+
+    document.getElementById("message").innerHTML =
+        "Dear " + name +
+        ", Happy New Year 2027! 🎊<br>" +
+        "May this year bring lots of smiles, success, " +
+        "love and unforgettable memories. ❤️";
+
+    document.getElementById("surprise").style.display = "block";
+
+    burst(window.innerWidth / 2, window.innerHeight / 2);
+
+    for (let i = 0; i < 30; i++) {
+        createHeart();
+    }
+}
+
+// COUNTDOWN
+function updateCountdown() {
+
+    const now = new Date();
+    const nextYear = new Date("January 1, 2028 00:00:00");
+    const difference = nextYear - now;
+
+    if (difference <= 0) {
+        document.getElementById("countdown").innerHTML =
+            "Happy New Year 2028! 🎉";
+        return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference / 3600000) % 24);
+    const minutes = Math.floor((difference / 60000) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        days + " Days " +
+        hours + " Hours " +
+        minutes + " Minutes " +
+        seconds + " Seconds";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// FLOATING HEARTS
+function createHeart() {
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    heart.innerHTML = ["💗", "💕", "💖", "✨", "🌸"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 900);
+
+// FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function burst(x, y) {
+
+    for (let i = 0; i < 65; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 2;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 80,
+            color: `hsl(${Math.random() * 360},100%,65%)`
+        });
+    }
+}
+
+function animate() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life--;
+
+        ctx.globalAlpha = p.life / 80;
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// AUTOMATIC FIREWORKS
+setInterval(() => {
+    burst(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height * 0.6
+    );
+}, 1500);
+
+</script>
+
+</body>
+</html>
